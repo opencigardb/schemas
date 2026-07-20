@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.opencigardb.com/catalog/release.schema.json",
+  "title": "Release",
+  "description": "docs/data-model/catalog/release.md — a documented commercial availability event for a canonical Cigar (when/where/under what program it was sold). Does not itself define Cigar identity. Depends on Cigar data existing, so not yet populated (see cigar.schema.json).",
+  "type": "object",
+  "properties": {
+    "id": { "$ref": "../shared/ulid.schema.json" },
+    "cigar_id": { "$ref": "../shared/ulid.schema.json" },
+    "release_type": { "$ref": "../shared/enums.schema.json#/$defs/ReleaseType" },
+    "status": { "$ref": "../shared/enums.schema.json#/$defs/ReleaseStatus" },
+    "disclosure_status": { "$ref": "../shared/enums.schema.json#/$defs/DisclosureStatus" },
+    "canonical_name": { "type": ["string", "null"] },
+    "release_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "announcement_date": { "type": ["string", "null"], "format": "date" },
+    "release_date": { "type": ["string", "null"], "format": "date" },
+    "availability_end_date": { "type": ["string", "null"], "format": "date" },
+    "production_quantity": { "type": ["integer", "null"], "minimum": 1 },
+    "production_quantity_unit": {
+      "anyOf": [{ "$ref": "../shared/enums.schema.json#/$defs/ProductionQuantityUnit" }, { "type": "null" }]
+    },
+    "batch_identifier": { "type": ["string", "null"] },
+    "edition_number": { "type": ["integer", "null"], "minimum": 1 },
+    "edition_label": { "type": ["string", "null"] },
+    "retailer_name": { "type": ["string", "null"] },
+    "retailer_url": { "anyOf": [{ "$ref": "../shared/url.schema.json" }, { "type": "null" }] },
+    "association_name": { "type": ["string", "null"] },
+    "distributor_name": { "type": ["string", "null"] },
+    "manufacturer_url": { "anyOf": [{ "$ref": "../shared/url.schema.json" }, { "type": "null" }] },
+    "description": { "$ref": "../shared/markdown.schema.json" },
+    "notes": { "$ref": "../shared/markdown.schema.json" }
+  },
+  "required": ["id", "cigar_id", "release_type", "status", "disclosure_status"],
+  "additionalProperties": false
+}

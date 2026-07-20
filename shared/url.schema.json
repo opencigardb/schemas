@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.opencigardb.com/shared/url.schema.json",
+  "title": "URL",
+  "description": "Official/HTTPS URL fields (e.g. manufacturer.website, brand.website). Entity docs consistently require HTTPS when a URL is present.",
+  "type": "string",
+  "format": "uri",
+  "pattern": "^https://"
+}

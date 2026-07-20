@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.opencigardb.com/shared/common.schema.json",
+  "title": "Common Building Blocks",
+  "description": "Small reusable shapes referenced by multiple entity schemas.",
+  "$defs": {
+    "timestamp": {
+      "description": "ISO 8601 UTC date-time, e.g. 2026-07-18T20:00:00Z.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "year": {
+      "description": "A four-digit calendar year.",
+      "type": "integer",
+      "minimum": 1700,
+      "maximum": 2200
+    }
+  }
+}

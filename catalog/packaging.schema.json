@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.opencigardb.com/catalog/packaging.schema.json",
+  "title": "Packaging",
+  "description": "docs/data-model/catalog/packaging.md — a documented commercial package configuration a Cigar is sold in. Does not itself define Cigar identity. Depends on Cigar data existing, so not yet populated (see cigar.schema.json).",
+  "type": "object",
+  "properties": {
+    "id": { "$ref": "../shared/ulid.schema.json" },
+    "cigar_id": {
+      "anyOf": [{ "$ref": "../shared/ulid.schema.json" }, { "type": "null" }],
+      "description": "Required unless is_assortment is true, in which case contents are represented through Packaging Items instead (not yet modeled)."
+    },
+    "package_type": { "$ref": "../shared/enums.schema.json#/$defs/PackageType" },
+    "cigar_count": { "type": "integer", "minimum": 1 },
+    "status": { "$ref": "../shared/enums.schema.json#/$defs/PackagingStatus" },
+    "disclosure_status": { "$ref": "../shared/enums.schema.json#/$defs/DisclosureStatus" },
+    "canonical_name": { "type": ["string", "null"] },
+    "container_material": {
+      "anyOf": [{ "$ref": "../shared/enums.schema.json#/$defs/ContainerMaterial" }, { "type": "null" }]
+    },
+    "presentation_type": {
+      "anyOf": [{ "$ref": "../shared/enums.schema.json#/$defs/PresentationType" }, { "type": "null" }]
+    },
+    "individual_packaging": {
+      "anyOf": [{ "$ref": "../shared/enums.schema.json#/$defs/IndividualPackaging" }, { "type": "null" }]
+    },
+    "is_sealed": { "type": ["boolean", "null"] },
+    "is_reusable": { "type": ["boolean", "null"] },
+    "is_display_packaging": { "type": ["boolean", "null"] },
+    "is_assortment": { "type": ["boolean", "null"] },
+    "manufacturer_sku": { "type": ["string", "null"] },
+    "upc": { "type": ["string", "null"] },
+    "ean": { "type": ["string", "null"] },
+    "isbn": { "type": ["string", "null"] },
+    "package_length_mm": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "package_width_mm": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "package_height_mm": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "package_weight_g": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "introduced_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "retired_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "manufacturer_url": { "anyOf": [{ "$ref": "../shared/url.schema.json" }, { "type": "null" }] },
+    "description": { "$ref": "../shared/markdown.schema.json" },
+    "notes": { "$ref": "../shared/markdown.schema.json" }
+  },
+  "required": ["id", "package_type", "cigar_count", "status", "disclosure_status"],
+  "additionalProperties": false
+}

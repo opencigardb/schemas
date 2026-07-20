@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.opencigardb.com/catalog/manufacturer.schema.json",
+  "title": "Manufacturer",
+  "description": "docs/data-model/catalog/manufacturer.md — the legal/commercial organization responsible for producing cigars. Root entity of the catalog hierarchy.",
+  "type": "object",
+  "properties": {
+    "id": { "$ref": "../shared/ulid.schema.json" },
+    "canonical_name": { "type": "string", "minLength": 1 },
+    "status": { "$ref": "../shared/enums.schema.json#/$defs/ManufacturerStatus" },
+    "legal_name": { "type": ["string", "null"] },
+    "headquarters_country_id": {
+      "anyOf": [{ "$ref": "../shared/ulid.schema.json" }, { "type": "null" }]
+    },
+    "founded_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "dissolved_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "website": { "anyOf": [{ "$ref": "../shared/url.schema.json" }, { "type": "null" }] },
+    "description": { "$ref": "../shared/markdown.schema.json" },
+    "logo_url": { "anyOf": [{ "$ref": "../shared/url.schema.json" }, { "type": "null" }] },
+    "parent_company_id": {
+      "anyOf": [{ "$ref": "../shared/ulid.schema.json" }, { "type": "null" }]
+    },
+    "notes": { "$ref": "../shared/markdown.schema.json" }
+  },
+  "required": ["id", "canonical_name", "status"],
+  "additionalProperties": false
+}

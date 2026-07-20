@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.opencigardb.com/catalog/factory.schema.json",
+  "title": "Factory",
+  "description": "docs/data-model/catalog/factory.md — an independent entity representing a physical manufacturing facility, separate from Manufacturer and Brand.",
+  "type": "object",
+  "properties": {
+    "id": { "$ref": "../shared/ulid.schema.json" },
+    "canonical_name": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "country_id": { "$ref": "../shared/ulid.schema.json" },
+    "status": { "$ref": "../shared/enums.schema.json#/$defs/FactoryStatus" },
+    "manufacturer_id": {
+      "anyOf": [{ "$ref": "../shared/ulid.schema.json" }, { "type": "null" }]
+    },
+    "city": { "type": ["string", "null"] },
+    "region": { "type": ["string", "null"] },
+    "founded_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "closed_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "description": { "$ref": "../shared/markdown.schema.json" },
+    "notes": { "$ref": "../shared/markdown.schema.json" }
+  },
+  "required": ["id", "canonical_name", "country_id", "status"],
+  "additionalProperties": false
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.opencigardb.com/common/country.schema.json",
+  "title": "Country",
+  "description": "docs/data-model/common/country.md — canonical geographic reference used throughout the catalog (manufacturer HQ, factory location, tobacco origin, release markets).",
+  "type": "object",
+  "properties": {
+    "id": { "$ref": "../shared/ulid.schema.json" },
+    "canonical_name": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "iso_alpha2": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "iso_alpha3": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "status": { "$ref": "../shared/enums.schema.json#/$defs/CountryStatus" },
+    "iso_numeric": { "type": ["integer", "null"], "minimum": 0, "maximum": 999 },
+    "official_name": { "type": ["string", "null"] },
+    "short_name": { "type": ["string", "null"] },
+    "continent": {
+      "anyOf": [{ "$ref": "../shared/enums.schema.json#/$defs/Continent" }, { "type": "null" }]
+    },
+    "notes": { "$ref": "../shared/markdown.schema.json" }
+  },
+  "required": ["id", "canonical_name", "iso_alpha2", "iso_alpha3", "status"],
+  "additionalProperties": false
+}

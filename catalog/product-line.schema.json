@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.opencigardb.com/catalog/product-line.schema.json",
+  "title": "Product Line",
+  "description": "docs/data-model/catalog/product-line.md — a named family of related cigars under a Brand. NOTE: not yet used to store real data — see product-line.md's \"Product Lines Without Distinct Series Names\" rule, which prohibits inventing a placeholder Product Line without a formal project rule. Written now for documentation completeness only.",
+  "type": "object",
+  "properties": {
+    "id": { "$ref": "../shared/ulid.schema.json" },
+    "brand_id": { "$ref": "../shared/ulid.schema.json" },
+    "canonical_name": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "status": { "$ref": "../shared/enums.schema.json#/$defs/ProductLineStatus" },
+    "introduced_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "retired_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "description": { "$ref": "../shared/markdown.schema.json" },
+    "official_url": { "anyOf": [{ "$ref": "../shared/url.schema.json" }, { "type": "null" }] },
+    "notes": { "$ref": "../shared/markdown.schema.json" }
+  },
+  "required": ["id", "brand_id", "canonical_name", "status"],
+  "additionalProperties": false
+}

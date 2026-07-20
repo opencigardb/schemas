@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.opencigardb.com/catalog/brand.schema.json",
+  "title": "Brand",
+  "description": "docs/data-model/catalog/brand.md — the consumer-facing commercial identity under which cigars are marketed. Owned by exactly one Manufacturer at a time.",
+  "type": "object",
+  "properties": {
+    "id": { "$ref": "../shared/ulid.schema.json" },
+    "canonical_name": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "manufacturer_id": { "$ref": "../shared/ulid.schema.json" },
+    "status": { "$ref": "../shared/enums.schema.json#/$defs/BrandStatus" },
+    "founded_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "retired_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "country_id": {
+      "anyOf": [{ "$ref": "../shared/ulid.schema.json" }, { "type": "null" }]
+    },
+    "website": { "anyOf": [{ "$ref": "../shared/url.schema.json" }, { "type": "null" }] },
+    "description": { "$ref": "../shared/markdown.schema.json" },
+    "logo_url": { "anyOf": [{ "$ref": "../shared/url.schema.json" }, { "type": "null" }] },
+    "notes": { "$ref": "../shared/markdown.schema.json" }
+  },
+  "required": ["id", "canonical_name", "manufacturer_id", "status"],
+  "additionalProperties": false
+}

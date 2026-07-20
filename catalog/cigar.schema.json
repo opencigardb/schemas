@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.opencigardb.com/catalog/cigar.schema.json",
+  "title": "Cigar",
+  "description": "docs/data-model/catalog/cigar.md — the canonical smoking-product entity. NOTE: no Cigar data is migrated yet. product_line_id/vitola_id/blend_id are required and non-nullable per the doc, but the current source dataset has no real product-line, vitola, or blend structure to reference honestly — see docs/data-model/catalog/product-line.md's placeholder-naming rule. Written now for documentation completeness only.",
+  "type": "object",
+  "properties": {
+    "id": { "$ref": "../shared/ulid.schema.json" },
+    "product_line_id": { "$ref": "../shared/ulid.schema.json" },
+    "canonical_name": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "vitola_id": { "$ref": "../shared/ulid.schema.json" },
+    "blend_id": { "$ref": "../shared/ulid.schema.json" },
+    "country_id": { "$ref": "../shared/ulid.schema.json" },
+    "status": { "$ref": "../shared/enums.schema.json#/$defs/CigarStatus" },
+    "factory_id": {
+      "anyOf": [{ "$ref": "../shared/ulid.schema.json" }, { "type": "null" }]
+    },
+    "manufacturer_sku": { "type": ["string", "null"] },
+    "manufacturer_url": { "anyOf": [{ "$ref": "../shared/url.schema.json" }, { "type": "null" }] },
+    "introduced_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "retired_year": { "anyOf": [{ "$ref": "../shared/common.schema.json#/$defs/year" }, { "type": "null" }] },
+    "description": { "$ref": "../shared/markdown.schema.json" },
+    "notes": { "$ref": "../shared/markdown.schema.json" },
+    "created_at": { "$ref": "../shared/common.schema.json#/$defs/timestamp" },
+    "updated_at": { "$ref": "../shared/common.schema.json#/$defs/timestamp" }
+  },
+  "required": ["id", "product_line_id", "canonical_name", "vitola_id", "blend_id", "country_id", "status"],
+  "additionalProperties": false
+}

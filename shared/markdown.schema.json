@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.opencigardb.com/shared/markdown.schema.json",
+  "title": "Markdown",
+  "description": "Free-form long-form text fields (description, notes) across catalog entities. Nullable — omission and explicit null both mean \"not documented\", per docs/data-model/README.md's Unknown Values distinction between not-applicable and unknown.",
+  "type": ["string", "null"]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.opencigardb.com/shared/enums.schema.json",
+  "title": "Shared Enumerations",
+  "description": "Every enumeration referenced by catalog entity schemas, collected verbatim from each entity's docs/data-model/catalog/*.md \"Enumerations\" section. Referenced via $ref, e.g. \"enums.schema.json#/$defs/ManufacturerStatus\".",
+  "$defs": {
+    "ManufacturerStatus": {
+      "description": "docs/data-model/catalog/manufacturer.md",
+      "type": "string",
+      "enum": ["ACTIVE", "INACTIVE", "DISSOLVED", "MERGED", "ACQUIRED", "UNKNOWN"]
+    },
+    "BrandStatus": {
+      "description": "docs/data-model/catalog/brand.md",
+      "type": "string",
+      "enum": ["ACTIVE", "INACTIVE", "DISCONTINUED", "HISTORICAL", "UNKNOWN"]
+    },
+    "ProductLineStatus": {
+      "description": "docs/data-model/catalog/product-line.md",
+      "type": "string",
+      "enum": ["ACTIVE", "INACTIVE", "DISCONTINUED", "HISTORICAL", "UNKNOWN"]
+    },
+    "CigarStatus": {
+      "description": "docs/data-model/catalog/cigar.md",
+      "type": "string",
+      "enum": ["ACTIVE", "LIMITED", "DISCONTINUED", "HISTORICAL", "UNKNOWN"]
+    },
+    "FactoryStatus": {
+      "description": "docs/data-model/catalog/factory.md",
+      "type": "string",
+      "enum": ["ACTIVE", "INACTIVE", "CLOSED", "HISTORICAL", "UNKNOWN"]
+    },
+    "CountryStatus": {
+      "description": "docs/data-model/common/country.md",
+      "type": "string",
+      "enum": ["ACTIVE", "HISTORICAL", "DISPUTED", "UNKNOWN"]
+    },
+    "Continent": {
+      "description": "docs/data-model/common/country.md",
+      "type": "string",
+      "enum": ["AFRICA", "ANTARCTICA", "ASIA", "EUROPE", "NORTH_AMERICA", "OCEANIA", "SOUTH_AMERICA"]
+    },
+    "ReleaseType": {
+      "description": "docs/data-model/catalog/release.md",
+      "type": "string",
+      "enum": [
+        "INITIAL", "REGULAR_PRODUCTION", "LIMITED", "ANNUAL", "SEASONAL",
+        "ANNIVERSARY", "COMMEMORATIVE", "REGIONAL", "RETAILER_EXCLUSIVE",
+        "DISTRIBUTOR_EXCLUSIVE", "PCA_EXCLUSIVE", "TAA_EXCLUSIVE",
+        "EVENT_EXCLUSIVE", "MEMBERSHIP_EXCLUSIVE", "MARKET_REINTRODUCTION",
+        "RERELEASE", "BATCH", "OTHER", "UNKNOWN"
+      ]
+    },
+    "ReleaseStatus": {
+      "description": "docs/data-model/catalog/release.md",
+      "type": "string",
+      "enum": ["ANNOUNCED", "UPCOMING", "AVAILABLE", "SOLD_OUT", "ENDED", "CANCELLED", "DELAYED", "HISTORICAL", "UNKNOWN"]
+    },
+    "DisclosureStatus": {
+      "description": "Shared by release.md and packaging.md",
+      "type": "string",
+      "enum": ["DISCLOSED", "PARTIALLY_DISCLOSED", "UNDISCLOSED", "PROPRIETARY", "UNKNOWN"]
+    },
+    "ProductionQuantityUnit": {
+      "description": "docs/data-model/catalog/release.md",
+      "type": "string",
+      "enum": ["CIGARS", "BOXES", "PACKAGES", "BUNDLES", "CASES", "SETS", "UNKNOWN"]
+    },
+    "PackageType": {
+      "description": "docs/data-model/catalog/packaging.md",
+      "type": "string",
+      "enum": [
+        "SINGLE", "PACK", "BOX", "CABINET", "BUNDLE", "TIN", "JAR", "TUBO",
+        "COFFIN", "SAMPLER", "GIFT_SET", "TRAVEL_CASE", "DISPLAY", "CHEST",
+        "HUMIDOR", "CRATE", "BAG", "SLEEVE", "OTHER", "UNKNOWN"
+      ]
+    },
+    "PackagingStatus": {
+      "description": "docs/data-model/catalog/packaging.md",
+      "type": "string",
+      "enum": ["ACTIVE", "LIMITED", "DISCONTINUED", "HISTORICAL", "CANCELLED", "UNKNOWN"]
+    },
+    "ContainerMaterial": {
+      "description": "docs/data-model/catalog/packaging.md",
+      "type": "string",
+      "enum": [
+        "WOOD", "CEDAR", "PAPERBOARD", "CARDBOARD", "METAL", "ALUMINUM",
+        "TINPLATE", "GLASS", "CERAMIC", "PLASTIC", "ACRYLIC", "LEATHER",
+        "FABRIC", "PAPER", "COMPOSITE", "MIXED", "OTHER", "UNKNOWN"
+      ]
+    },
+    "PresentationType": {
+      "description": "docs/data-model/catalog/packaging.md",
+      "type": "string",
+      "enum": [
+        "STANDARD", "SLIDE_LID", "HINGED_LID", "FLIP_TOP", "LIFT_OFF_LID",
+        "TRAY", "DRAWER", "BOOK_STYLE", "CHEST_STYLE", "VERTICAL_DISPLAY",
+        "HORIZONTAL_DISPLAY", "INDIVIDUAL_PRESENTATION", "COMMEMORATIVE",
+        "COLLECTOR", "OTHER", "UNKNOWN"
+      ]
+    },
+    "IndividualPackaging": {
+      "description": "docs/data-model/catalog/packaging.md",
+      "type": "string",
+      "enum": [
+        "NONE", "CELLOPHANE", "TUBO", "COFFIN", "FOIL", "PAPER", "SLEEVE",
+        "GLASS_TUBE", "METAL_TUBE", "CEDAR_WRAP", "MIXED", "OTHER", "UNKNOWN"
+      ]
+    }
+  }
+}
